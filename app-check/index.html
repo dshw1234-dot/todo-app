@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>체크봇 사람 확인</title>
+<!-- 새 앱이 로그인할 때 기본 브라우저로 여는 확인 쪽. 앱 화면(src/ui)과 따로 둔 한 장짜리 페이지. 동작은 check.js -->
+<style>
+  :root { --bg: #f7f7f9; --card: #fff; --fg: #1c1d21; --sub: #565b66; --line: #dfe2e8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141518; --card: #212328; --fg: #ecedf0; --sub: #a8adb7; --line: #31343b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+         display: flex; align-items: flex-start; justify-content: center; padding: max(24px, env(safe-area-inset-top)) 16px 24px; }
+  main { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px 20px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 8px 0; }
+  .sub { color: var(--sub); font-size: 14px; }
+  #captcha { margin-top: 16px; min-height: 65px; }
+</style>
+</head>
+<body>
+<main>
+  <section data-step="none" hidden>
+    <h1>잘못된 주소</h1>
+    <p>이 쪽은 체크봇 앱이 로그인할 때 엽니다. 앱에서 로그인을 다시 눌러 주세요.</p>
+  </section>
+
+  <section data-step="check" hidden>
+    <h1>체크봇 사람 확인</h1>
+    <p class="sub">아래 상자를 누르면 체크봇 앱이 이어서 로그인합니다. 이메일과 비밀번호는 앱에만 적습니다.</p>
+    <div id="captcha"></div>
+  </section>
+
+  <section data-step="done" hidden>
+    <h1>확인됐습니다</h1>
+    <p>체크봇 앱으로 돌아가는 중입니다.</p>
+  </section>
+
+  <section data-step="failed" hidden>
+    <h1>사람 확인을 불러오지 못했습니다</h1>
+    <p>인터넷 연결을 확인하고 체크봇 앱에서 '브라우저 다시 열기'를 눌러 주세요.</p>
+  </section>
+</main>
+<script type="module" src="./check.js"></script>
+</body>
+</html>
