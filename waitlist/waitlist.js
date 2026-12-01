@@ -26,13 +26,14 @@ export function readAnswers(form) {
   return Object.keys(a).length ? a : null;
 }
 
-async function rpc(fn, body) {
+// 서버 함수 하나를 부른다. f = 보내는 함수(바깥 시험은 가짜 서버로 돌리는 것을 준다). 돌려줄 것이 없는 함수는 null
+export async function rpc(fn, body, f = fetch) {
   // 개발 서버(localhost)에서는 실제 서버에 보내지 않는다(방문·등록 수가 흐려지지 않게). 화면 검사는 cb-wl-live 로 켜고 요청을 가로챈다
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !store('cb-wl-live')) {
+  if (/^(localhost|127\.0\.0\.1)$/.test(globalThis.location?.hostname) && !store('cb-wl-live')) {
     await new Promise(r => setTimeout(r, 300));
     return fn === 'waitlist_join' ? '00000000-0000-4000-8000-000000000000' : true;
   }
-  const r = await fetch(`${SERVER.url}/rest/v1/rpc/${fn}`, {
+  const r = await f(`${SERVER.url}/rest/v1/rpc/${fn}`, {
     method: 'POST', headers: { apikey: SERVER.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   });
   if (!r.ok) throw new Error(`${fn} ${r.status}`);
