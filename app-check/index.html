@@ -20,6 +20,8 @@
   p { margin: 8px 0; }
   .sub { color: var(--sub); font-size: 14px; }
   #captcha { margin-top: 16px; min-height: 65px; }
+  #back { display: inline-block; margin-top: 12px; padding: 12px 18px; border-radius: 8px; background: var(--fg); color: var(--card); text-decoration: none; }
+  #back[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -38,6 +40,8 @@
   <section data-step="done" hidden>
     <h1>확인됐습니다</h1>
     <p>체크봇 앱으로 돌아가는 중입니다.</p>
+    <!-- 폰에서만 보인다(check.js): 브라우저가 저절로 돌아가지 않으면 누른다 -->
+    <a id="back" hidden>체크봇 앱으로 돌아가기</a>
   </section>
 
   <section data-step="failed" hidden>
